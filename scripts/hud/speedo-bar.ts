@@ -16,13 +16,12 @@ type RuntimeSettings = SpeedometerSettingsAPI.Settings & { range_colors?: Range[
 // Highest speed that can be entered for a bar's max speed and markers
 const SPEED_LIMIT = 3500;
 
-// TODO: LOCALIZE_ME
-const MARKER_LIST_FIELDS = [{ name: 'Speed', min: 0, max: SPEED_LIMIT }];
+const MARKER_LIST_FIELDS = [{ name: $.Localize('#Customizer_SpeedoBars_MarkerSpeed'), min: 0, max: SPEED_LIMIT }];
 const MARKER_LIST_LABELS = {
-	item: 'Marker %n%',
-	add: 'Add Marker',
-	none: 'No Markers',
-	delete: 'Delete Marker'
+	item: $.Localize('#Customizer_SpeedoBars_MarkerItem'),
+	add: $.Localize('#Customizer_SpeedoBars_MarkerAdd'),
+	none: $.Localize('#Customizer_SpeedoBars_MarkerNone'),
+	delete: $.Localize('#Customizer_SpeedoBars_MarkerDelete')
 };
 
 // dropdown value for not using a range color profile
@@ -131,7 +130,7 @@ class SpeedoBarHandler {
 		this.updateProfileOptions();
 
 		registerHUDCustomizerComponent($.GetContextPanel(), {
-			name: 'Speedo Bars', // TODO: LOCALIZE_ME
+			name: $.Localize('#Customizer_SpeedoBars_Name'),
 			resizeX: true,
 			resizeY: true,
 			gamemode: GamemodeCategoryToGamemode.get(GamemodeCategory.SJ),
@@ -143,12 +142,12 @@ class SpeedoBarHandler {
 			},
 			dynamicStyles: {
 				showHorizontalBar: {
-					name: 'Show Horizontal Bar', // TODO: LOCALIZE_ME
+					name: $.Localize('#Customizer_SpeedoBars_ShowHorizontal'),
 					type: CustomizerPropertyType.CHECKBOX,
 					callbackFunc: (_, value) => this.setBarVisible(this.bars.horizontal, value)
 				},
 				showVerticalBar: {
-					name: 'Show Vertical Bar', // TODO: LOCALIZE_ME
+					name: $.Localize('#Customizer_SpeedoBars_ShowVertical'),
 					type: CustomizerPropertyType.CHECKBOX,
 					callbackFunc: (_, value) => this.setBarVisible(this.bars.vertical, value)
 				},
@@ -165,19 +164,19 @@ class SpeedoBarHandler {
 					]
 				},
 				horizontalColorProfile: {
-					name: 'Horizontal Color Profile', // TODO: LOCALIZE_ME
+					name: $.Localize('#Customizer_SpeedoBars_HorizontalColorProfile'),
 					type: CustomizerPropertyType.DROPDOWN,
 					options: this.profileOptions,
 					callbackFunc: (_, value) => this.setColorProfile(this.bars.horizontal, value)
 				},
 				verticalColorProfile: {
-					name: 'Vertical Color Profile', // TODO: LOCALIZE_ME
+					name: $.Localize('#Customizer_SpeedoBars_VerticalColorProfile'),
 					type: CustomizerPropertyType.DROPDOWN,
 					options: this.profileOptions,
 					callbackFunc: (_, value) => this.setColorProfile(this.bars.vertical, value)
 				},
 				fillGradient: {
-					name: 'No Profile Fill', // TODO: LOCALIZE_ME
+					name: $.Localize('#Customizer_SpeedoBars_NoProfileFill'),
 					type: CustomizerPropertyType.GRADIENT_PICKER,
 					callbackFunc: (_, value) => {
 						for (const bar of [this.bars.horizontal, this.bars.vertical]) {
@@ -196,7 +195,7 @@ class SpeedoBarHandler {
 					}
 				},
 				markerColor: {
-					name: 'Marker Color', // TODO: LOCALIZE_ME
+					name: $.Localize('#Customizer_SpeedoBars_MarkerColor'),
 					type: CustomizerPropertyType.COLOR_PICKER,
 					callbackFunc: (_, value) => {
 						this.markerColor = value as color;
@@ -205,7 +204,7 @@ class SpeedoBarHandler {
 					}
 				},
 				markers: {
-					name: 'Markers', // TODO: LOCALIZE_ME
+					name: $.Localize('#Customizer_SpeedoBars_Markers'),
 					type: CustomizerPropertyType.NONE,
 					expandable: true,
 					children: [
@@ -216,7 +215,7 @@ class SpeedoBarHandler {
 					]
 				},
 				showMarkers: {
-					name: 'Show Markers', // TODO: LOCALIZE_ME
+					name: $.Localize('#Customizer_SpeedoBars_ShowMarkers'),
 					type: CustomizerPropertyType.CHECKBOX,
 					callbackFunc: (_, value) => {
 						this.markersVisible = value;
@@ -235,51 +234,51 @@ class SpeedoBarHandler {
 					settingProps: { min: 1, max: 20 }
 				},
 				horizontalMarkers: {
-					name: 'Horizontal', // TODO: LOCALIZE_ME
+					name: $.Localize('#Customizer_SpeedoBars_Horizontal'),
 					type: CustomizerPropertyType.NUMBER_LIST,
 					listFields: MARKER_LIST_FIELDS,
 					listLabels: MARKER_LIST_LABELS,
 					callbackFunc: (_, value) => this.setMarkers(this.bars.horizontal, value)
 				},
 				verticalMarkers: {
-					name: 'Vertical', // TODO: LOCALIZE_ME
+					name: $.Localize('#Customizer_SpeedoBars_Vertical'),
 					type: CustomizerPropertyType.NUMBER_LIST,
 					listFields: MARKER_LIST_FIELDS,
 					listLabels: MARKER_LIST_LABELS,
 					callbackFunc: (_, value) => this.setMarkers(this.bars.vertical, value)
 				},
 				maxSpeeds: {
-					name: 'Max Speed', // TODO: LOCALIZE_ME
+					name: $.Localize('#Customizer_SpeedoBars_MaxSpeed'),
 					type: CustomizerPropertyType.NONE,
 					expandable: true,
 					children: [{ styleID: 'horizontalMaxSpeed' }, { styleID: 'verticalMaxSpeed' }]
 				},
 				horizontalMaxSpeed: {
-					name: 'Horizontal', // TODO: LOCALIZE_ME
+					name: $.Localize('#Customizer_SpeedoBars_Horizontal'),
 					type: CustomizerPropertyType.NUMBER_ENTRY,
 					callbackFunc: (_, value) => this.setMaxSpeed(this.bars.horizontal, value),
 					settingProps: { min: 1, max: SPEED_LIMIT }
 				},
 				verticalMaxSpeed: {
-					name: 'Vertical', // TODO: LOCALIZE_ME
+					name: $.Localize('#Customizer_SpeedoBars_Vertical'),
 					type: CustomizerPropertyType.NUMBER_ENTRY,
 					callbackFunc: (_, value) => this.setMaxSpeed(this.bars.vertical, value),
 					settingProps: { min: 1, max: SPEED_LIMIT }
 				},
 				thickness: {
-					name: 'Bar Thickness', // TODO: LOCALIZE_ME
+					name: $.Localize('#Customizer_SpeedoBars_Thickness'),
 					type: CustomizerPropertyType.NONE,
 					expandable: true,
 					children: [{ styleID: 'horizontalThickness' }, { styleID: 'verticalThickness' }]
 				},
 				horizontalThickness: {
-					name: 'Horizontal', // TODO: LOCALIZE_ME
+					name: $.Localize('#Customizer_SpeedoBars_Horizontal'),
 					type: CustomizerPropertyType.NUMBER_ENTRY,
 					callbackFunc: (_, value) => this.setThickness(this.bars.horizontal, value),
 					settingProps: { min: 1, max: 100 }
 				},
 				verticalThickness: {
-					name: 'Vertical', // TODO: LOCALIZE_ME
+					name: $.Localize('#Customizer_SpeedoBars_Vertical'),
 					type: CustomizerPropertyType.NUMBER_ENTRY,
 					callbackFunc: (_, value) => this.setThickness(this.bars.vertical, value),
 					settingProps: { min: 1, max: 100 }
